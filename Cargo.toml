@@ -1,0 +1,30 @@
+[package]
+name = "tern"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+authors = ["Yuman Kandel <yumankandel10@gmail.com>"]
+description = "Tern — A safety-first, interactive Linux command companion built with Rust and Ratatui"
+license = "MIT"
+readme = "README.md"
+keywords = ["linux", "cli", "tui", "ratatui", "safety"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive"] }
+crossterm = "0.28"
+dirs = "5.0"
+ratatui = "0.29"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+toml = "0.8"
+
+[dev-dependencies]
+tempfile = "3.13"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
